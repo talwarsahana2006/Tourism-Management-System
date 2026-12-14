@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card card-auth overflow-hidden">
+            <div class="card-header bg-success text-white text-center py-4 border-0">
+                <h3 class="fw-bold mb-0">Create Account</h3>
+                <p class="small mb-0 opacity-75">Join our community of travelers</p>
+            </div>
+            <div class="card-body p-4 p-lg-5">
+                <form action="{{ url_for('register') }}" method="POST">
+                    
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-muted">FULL NAME</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-0"><i class="bi bi-person"></i></span>
+                            <input type="text" name="username" class="form-control bg-light border-0" placeholder="e.g. Rahul Kumar" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-muted">EMAIL ADDRESS</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-0"><i class="bi bi-envelope"></i></span>
+                            <input type="email" name="email" class="form-control bg-light border-0" placeholder="rahul@example.com" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-muted">PHONE NUMBER</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-0"><i class="bi bi-telephone"></i></span>
+                            <input type="text" name="phone" class="form-control bg-light border-0" placeholder="+91 00000 00000">
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold text-muted">PASSWORD</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-0"><i class="bi bi-lock"></i></span>
+                            <input type="password" name="password" class="form-control bg-light border-0" placeholder="••••••••" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100 py-3 fw-bold rounded-3 shadow-sm">
+                        Register Now
+                    </button>
+                </form>
+            </div>
+            <div class="card-footer bg-light border-0 py-3 text-center">
+                <p class="mb-0 small">Already have an account? <a href="/login" class="text-success fw-bold text-decoration-none">Login</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ destination.title }} | Kerala Tourism</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        :root {
+            --primary-green: #1b4332;
+            --accent-gold: #d4af37;
+            --text-dark: #333;
+            --text-light: #666;
+        }
+
+        body { font-family: 'Poppins', sans-serif; color: var(--text-dark); margin: 0; }
+
+        .dest-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.6)), 
+                        url("{{ url_for('static', filename='images/' + destination.image) }}") center/cover;
+            display: flex;
+            align-items: flex-end;
+            padding: 50px 8%;
+            color: white;
+        }
+        .dest-hero h1 { font-family: 'Playfair Display', serif; font-size: 4rem; margin-bottom: 10px; }
+        
+        .hotel-section { padding: 60px 8%; background: #f9f9f9; }
+        .hotel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .hotel-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        .hotel-card:hover { transform: translateY(-5px); }
+        .hotel-img { height: 220px; width: 100%; object-fit: cover; }
+        .hotel-content { padding: 25px; flex-grow: 1; }
+        .hotel-price { 
+            color: var(--primary-green); 
+            font-weight: 700; 
+            font-size: 1.3rem; 
+            margin: 15px 0;
+            display: block;
+        }
+
+        .booking-card {
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .btn-main {
+            display: inline-block;
+            background: var(--primary-green);
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-main:hover { background: var(--accent-gold); color: var(--primary-green); }
+        
+        .form-select {
+            width: 100%;
+            padding: 12px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .back-link { 
+            display: inline-block; 
+            margin-bottom: 20px; 
+            color: white; 
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .back-link:hover { opacity: 0.8; transform: translateX(-5px); }
+    </style>
+</head>
+<body>
+
+    <header class="dest-hero">
+        <div>
+            <a href="/" class="back-link">&larr; Back to Destinations</a>
+            <h1>{{ destination.title }}</h1>
+            <p style="max-width: 600px; font-size: 1.1rem; opacity: 0.9;">{{ destination.description }}</p>
+        </div>
+    </header>
+
+    <section style="padding: 80px 15%; background: #ffffff; text-align: center;">
+        <div style="font-size: 3rem; color: var(--accent-gold); font-family: 'Playfair Display', serif;">&ldquo;</div>
+        <h2 style="font-family: 'Playfair Display', serif; color: var(--primary-green); font-size: 2.2rem; margin-bottom: 20px;">
+            The Spirit of {{ destination.title }}
+        </h2>
+        <p style="font-size: 1.25rem; line-height: 1.8; color: #444; font-style: italic; max-width: 800px; margin: 0 auto;">
+            {{ destination.specialty }}
+        </p>
+        <div style="width: 60px; height: 3px; background: var(--accent-gold); margin: 30px auto;"></div>
+    </section>
+
+    <section class="hotel-section">
+    <h2 style="font-family: 'Playfair Display', serif; color: var(--primary-green); text-align: center; font-size: 2.5rem;">Recommended Stays</h2>
+    <p style="text-align: center; color: var(--text-light); margin-bottom: 40px;">Handpicked luxury for your journey.</p>
+
+    <div class="hotel-grid">
+        {% for hotel in destination.hotels %}
+        <div class="hotel-card" id="hotel-{{ loop.index }}">
+            <img src="{{ url_for('static', filename='images/' + hotel.image) }}" alt="{{ hotel.name }}" class="hotel-img">
+            <div class="hotel-content">
+                <h3 style="color: var(--primary-green); margin: 0 0 10px 0;">{{ hotel.name }}</h3>
+                
+                <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 10px;">
+                    {{ hotel.description[:100] }}...
+                </p>
+
+                <div class="hotel-amenities" style="font-size: 0.85rem; color: #555; background: #f0f4f2; padding: 10px; border-radius: 5px; margin-bottom: 15px;">
+                    <strong>Features:</strong> Free Wi-Fi, Breakfast Included, Pool Access
+                </div>
+
+                <span class="hotel-price">₹{{ hotel.price }} <small style="font-weight: 400; font-size: 0.8rem; color: #999;">/ night</small></span>
+                
+                <div style="width: 100%; padding: 10px;">
+                <a href="{{ url_for('hotel_booking', dest_name=destination.title, hotel_name=hotel.name) }}" 
+                class="btn-main" 
+                style="display: block; text-align: center; text-decoration: none; padding: 10px 20px; font-size: 0.9rem;">
+                Select This Hotel
+                </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<script>
+function selectHotel(hotelName) {
+    // 1. Find the dropdown in the booking form
+    const select = document.querySelector('select[name="hotel_name"]');
+    if(select) {
+        select.value = hotelName;
+        // 2. Smooth scroll to the booking section
+        document.getElementById('booking-form').scrollIntoView({ behavior: 'smooth' });
+        // 3. Highlight the selection
+        select.style.border = "2px solid #d4af37";
+    } else {
+        // If not logged in, just scroll to the login prompt
+        document.getElementById('booking-form').scrollIntoView({ behavior: 'smooth' });
+    }
+}
+</script>
+
+    <section id="booking-form" style="padding: 40px 8%;">
+        <div class="booking-card">
+            <h2 style="font-family: 'Playfair Display', serif; color: var(--primary-green); margin-bottom: 15px;">Plan Your Escape</h2>
+            
+            {% if session.get('user_id') %}
+                <p class="text-light">Select your preferred accommodation to confirm your reservation.</p>
+                <form action="{{ url_for('book_destination', dest_name=destination.title) }}" method="POST">
+                    <select name="hotel_name" class="form-select" required>
+                        <option value="" disabled selected>Choose a Hotel...</option>
+                        {% for hotel in destination.hotels %}
+                            <option value="{{ hotel.name }}">{{ hotel.name }} — ₹{{ hotel.price }}/night</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="btn-main" style="width: 100%; font-size: 1.1rem;">Confirm My Booking</button>
+                </form>
+            {% else %}
+                <div style="padding: 20px;">
+                    <p style="margin-bottom: 25px; color: var(--text-light);">You must be logged in to book a stay in {{ destination.title }}.</p>
+                    <a href="{{ url_for('login') }}" class="btn-main">Login to Reserve</a>
+                    <p style="margin-top: 20px; font-size: 0.9rem;">
+                        New to Kerala Tourism? <a href="{{ url_for('register') }}" style="color: var(--primary-green); font-weight: 600;">Create an account</a>
+                    </p>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <footer style="background: var(--primary-green); color: white; text-align: center; padding: 40px;">
+        <p>&copy; 2026 Kerala Tourism. Explore Responsibly.</p>
+    </footer>
+
+</body>
+</html>

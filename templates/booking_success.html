@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed | Kerala Tourism</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* General Setup */
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: #f4f7f6; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            min-height: 100vh; 
+            margin: 0; 
+        }
+
+        /* Success Card Styling */
+        .success-card {
+            background: white; 
+            padding: 40px; 
+            border-radius: 20px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center; 
+            max-width: 500px;
+            width: 90%;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* Animations */
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); opacity: 1; }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Icons and Titles */
+        .success-icon {
+            font-size: 70px;
+            color: #2d6a4f;
+            margin-bottom: 10px;
+            animation: bounceIn 0.8s ease-out;
+            display: inline-block;
+        }
+
+        h1 { 
+            font-family: 'Playfair Display', serif; 
+            color: #1b4332; 
+            margin: 10px 0;
+            font-size: 2rem;
+        }
+
+        .congrats-text { color: #555; margin-bottom: 20px; }
+
+        /* Booking Details Box */
+        .details { 
+            background: #f0f4f2; 
+            padding: 20px; 
+            border-radius: 12px; 
+            margin: 25px 0; 
+            text-align: left; 
+            border-left: 5px solid #1b4332;
+        }
+        
+        .details p { margin: 8px 0; color: #444; font-size: 0.95rem; }
+        .details hr { border: none; border-top: 1px solid #d1d1d1; margin: 15px 0; }
+
+        .price-tag { 
+            font-size: 1.3rem; 
+            color: #1b4332; 
+            font-weight: 600; 
+        }
+
+        /* Buttons */
+        .btn-home {
+            display: inline-block; 
+            background: #1b4332; 
+            color: white; 
+            padding: 14px 35px;
+            text-decoration: none; 
+            border-radius: 50px; 
+            font-weight: 600; 
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(27, 67, 50, 0.2);
+        }
+
+        .btn-home:hover { 
+            background: #d4af37; 
+            color: #1b4332; 
+            transform: translateY(-2px);
+        }
+
+        .simulation-text {
+            font-size: 0.85rem; 
+            color: #999; 
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="success-card">
+        <div class="success-icon">✓</div>
+        
+        <h1>Booking Confirmed!</h1>
+        <p class="congrats-text">Congratulations, <strong>{{ username }}</strong>! Your stay in Kerala is officially reserved.</p>
+        
+        <div class="details">
+            <p><strong>Destination:</strong> {{ location }}</p>
+            <p><strong>Hotel:</strong> {{ hotel }}</p>
+            <hr>
+            <p><strong>Duration:</strong> {{ days }} Nights</p>
+            <p><strong>Total Amount Paid:</strong> <span class="price-tag">₹{{ total }}</span></p>
+            <p><strong>Transaction ID:</strong> <code style="color: #666;">#{{ transaction_id }}</code></p>
+        </div>
+
+        <a href="/" class="btn-home">Explore More Destinations</a>
+        
+        <p class="simulation-text">
+            A confirmation email has been simulated and sent to your registered address.
+        </p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        window.onload = function() {
+            // Main Center Blast
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#1b4332', '#2d6a4f', '#95d5b2', '#ffffff']
+            });
+
+            // Side Blasts
+            setTimeout(() => {
+                confetti({
+                    particleCount: 50,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#1b4332', '#d4af37']
+                });
+            }, 250);
+
+            setTimeout(() => {
+                confetti({
+                    particleCount: 50,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#1b4332', '#d4af37']
+                });
+            }, 400);
+        };
+    </script>
+</body>
+</html>

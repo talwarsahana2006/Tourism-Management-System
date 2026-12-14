@@ -1,0 +1,80 @@
+{% extends "admin_base.html" %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col">
+            <h1 class="fw-bold">System Overview</h1>
+            <p class="text-secondary">Welcome back! Here's what's happening today.</p>
+        </div>
+        <div class="col text-end">
+            <span class="badge bg-success-subtle text-success border border-success px-3 py-2 rounded-pill">
+                ● System Online
+            </span>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-4 rounded-4 h-100 position-relative">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <small class="text-uppercase fw-bold text-muted">Total Users</small>
+                        <h2 class="fw-bold mt-2 mb-0">{{ total_users }}</h2>
+                    </div>
+                    <div class="bg-primary bg-opacity-10 p-3 rounded-3">
+                        <i class="bi bi-people text-primary fs-3"></i>
+                    </div>
+                </div>
+                <a href="{{ url_for('admin_users') }}" class="mt-3 text-primary text-decoration-none small stretched-link">Manage Users →</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-4 rounded-4 h-100 position-relative">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <small class="text-uppercase fw-bold text-muted">Destinations</small>
+                        <h2 class="fw-bold mt-2 mb-0">{{ total_destinations }}</h2>
+                    </div>
+                    <div class="bg-warning bg-opacity-10 p-3 rounded-3">
+                        <i class="bi bi-geo-alt text-warning fs-3"></i>
+                    </div>
+                </div>
+                <a href="{{ url_for('admin_destinations') }}" class="mt-3 text-warning text-decoration-none small stretched-link">View Catalog →</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-4 rounded-4 h-100 position-relative">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <small class="text-uppercase fw-bold text-muted">Bookings</small>
+                        <h2 class="fw-bold mt-2 mb-0">{{ total_bookings }}</h2>
+                    </div>
+                    <div class="bg-success bg-opacity-10 p-3 rounded-3">
+                        <i class="bi bi-calendar-check text-success fs-3"></i>
+                    </div>
+                </div>
+                <a href="{{ url_for('admin_bookings') }}" class="mt-3 text-success text-decoration-none small stretched-link">Review Bookings →</a>
+            </div>
+        </div>
+    </div>
+    <a href="{{ url_for('generate_report') }}" class="btn btn-success">
+    Download Monthly Report 
+</a>
+    <div class="card border-0 rounded-4 bg-dark text-white p-5 overflow-hidden position-relative shadow-lg">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h2 class="fw-bold mb-3">Ready to add a new spot?</h2>
+                <p class="opacity-75 mb-0">Expand the Kerala Tourism catalog by adding a new destination today.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+                <a href="{{ url_for('admin_destinations') }}" class="btn btn-warning fw-bold px-4 py-3 rounded-3 shadow">
+                    <i class="bi bi-plus-lg me-2"></i>Create Destination
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

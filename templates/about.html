@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    .video-hero {
+        position: relative;
+        height: 550px;
+        width: 100%;
+        border-radius: 40px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+    }
+    .video-bg {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        min-width: 100%;
+        min-height: 100%;
+        width: auto;
+        height: auto;
+        z-index: 1;
+        transform: translateX(-50%) translateY(-50%);
+        object-fit: cover;
+    }
+    .video-overlay {
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0, 0, 0, 0.55); /* Darkens video so text pops */
+        z-index: 2;
+    }
+    .hero-content {
+        position: relative;
+        z-index: 3;
+        text-align: center;
+    }
+    .stat-card {
+        transition: all 0.3s ease;
+        border: 1px solid rgba(27, 67, 50, 0.1);
+        background: white;
+    }
+    .stat-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+    }
+    .ls-2 { letter-spacing: 2px; }
+    .accordion-button:not(.collapsed) {
+        background-color: #e9f5ee;
+        color: #1b4332;
+    }
+</style>
+
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<div class="video-hero">
+    <video autoplay muted loop playsinline class="video-bg">
+    <source src="{{ url_for('static', filename='videos/about_bg.mp4') }}" type="video/mp4">
+    
+    <source src="https://www.pexels.com/download/video/35748865/.mp4" type="video/mp4">
+</video>
+    <div class="video-overlay"></div>
+    <div class="hero-content container" data-aos="zoom-in" data-aos-duration="1500">
+        <h6 class="text-uppercase ls-2 fw-bold text-success-emphasis mb-3">Est. 2026</h6>
+        <h1 class="display-1 fw-bold mb-3">God's Own Country</h1>
+        <p class="lead fs-3 mb-4 opacity-75">Your Premium Gateway to the Soul of Kerala</p>
+        <a href="/" class="btn btn-success btn-lg px-5 rounded-pill shadow-lg border-2 fw-bold">Explore Packages</a>
+    </div>
+</div>
+
+<div class="container mt-5">
+    
+    <div class="row align-items-center mb-5 py-5">
+        <div class="col-md-6" data-aos="fade-right">
+            <h6 class="text-success fw-bold text-uppercase ls-2">The Journey</h6>
+            <h2 class="display-5 fw-bold mb-4" style="color: #1b4332;">Experience Kerala <br> Like Never Before</h2>
+            <p class="lead text-muted">Launched with a vision to redefine travel, our platform makes breathtaking landscapes accessible with absolute transparency.</p>
+            <p>From the misty tea gardens of <strong>Munnar</strong> to the tranquil houseboats of <strong>Alleppey</strong>, we handpick every resort to ensure your stay is magical.</p>
+        </div>
+        <div class="col-md-6" data-aos="fade-left">
+            <div class="position-relative">
+                <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=800&q=80" class="img-fluid rounded-5 shadow-lg" alt="Kerala Landscape">
+                <div class="position-absolute bottom-0 start-0 bg-white p-4 rounded-4 shadow m-3 d-none d-lg-block">
+                    <h5 class="mb-0 text-success fw-bold">100+</h5>
+                    <small class="text-muted text-uppercase fw-bold" style="font-size: 0.7rem;">Verified Resorts</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 py-5 text-center">
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="bg-success bg-opacity-10 p-4 rounded-4 mb-3 d-inline-block">
+                <i class="bi bi-shield-check fs-1 text-success"></i>
+            </div>
+            <h4 class="fw-bold">Secure Booking</h4>
+            <p class="text-muted small">Transactions are protected with industry-standard encryption and direct payment integration.</p>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="bg-success bg-opacity-10 p-4 rounded-4 mb-3 d-inline-block">
+                <i class="bi bi-geo-alt fs-1 text-success"></i>
+            </div>
+            <h4 class="fw-bold">Local Expertise</h4>
+            <p class="text-muted small">Based in Kerala, we know the hidden gems and the best times to visit every corner of the state.</p>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="bg-success bg-opacity-10 p-4 rounded-4 mb-3 d-inline-block">
+                <i class="bi bi-stars fs-1 text-success"></i>
+            </div>
+            <h4 class="fw-bold">Instant Access</h4>
+            <p class="text-muted small">Get your digital receipt and Booking ID immediately after your payment is recorded.</p>
+        </div>
+    </div>
+
+    <div class="bg-dark text-white rounded-5 p-5 my-5 text-center shadow-lg" 
+         style="background: linear-gradient(45deg, #1b4332, #2d6a4f) !important;"
+         data-aos="zoom-in">
+        <i class="bi bi-quote fs-1 opacity-50"></i>
+        <h2 class="fw-bold mb-3">Our Mission</h2>
+        <p class="mx-auto lead" style="max-width: 800px; opacity: 0.9;">
+            "To simplify Kerala's tourism landscape into a single, user-friendly digital gateway where tradition meets modern convenience."
+        </p>
+    </div>
+
+
+    <div class="row justify-content-center mb-5 py-4" data-aos="fade-up">
+        <div class="col-md-8">
+            <h3 class="text-center fw-bold mb-4" style="color: #1b4332;">Frequently Asked Questions</h3>
+            <div class="accordion accordion-flush shadow-sm rounded-4 border overflow-hidden" id="aboutAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                            How do I confirm my booking?
+                        </button>
+                    </h2>
+                    <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#aboutAccordion">
+                        <div class="accordion-body text-muted small">
+                            Choose your destination, select your dates, and proceed to payment. Once you enter your transaction ID, our admin team verifies it for instant confirmation.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center py-5 border-top" data-aos="zoom-in">
+        <h3 class="fw-bold mb-3" style="color: #1b4332;">Ready for your Kerala Adventure?</h3>
+        <p class="text-muted mb-4">Explore our handpicked destinations and book your dream stay today.</p>
+        <a href="/" class="btn btn-success btn-lg px-5 rounded-pill shadow-sm fw-bold">Explore Destinations</a>
+    </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 1000,
+    once: true
+  });
+</script>
+
+{% endblock %}

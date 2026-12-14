@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerala Tourism | God's Own Country</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Keral<span>a.</span></div>
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a class="nav-link" href="{{ url_for('about') }}">About us</a></li>
+        <li><a href="{{ url_for('admin_login') }}" class="admin-btn">Admin</a></li>
+        
+    </ul>
+</nav>
+
+<style>
+    .admin-btn {
+        background: #d4af37;
+        color: #1b4332 !important;
+        padding: 5px 15px;
+        border-radius: 5px;
+        font-weight: bold;
+    }
+</style>
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1 class="hero-animate">Explore God's Own Country</h1>
+        <p>From misty mountains to serene backwaters, discover the soul of Kerala.</p>
+        <a href="#destinations" class="btn-explore">Start Journey</a>
+    </div>
+</section>
+
+<section id="destinations" class="destinations-section">
+    <div class="section-header">
+        <h2>Top Destinations</h2>
+        <div class="underline"></div>
+    </div>
+    
+    <div class="destination-grid">
+        {% for destination in destinations %}
+        <div class="dest-card">
+            <div class="card-image">
+                <img src="{{ url_for('static', filename='images/' + destination.image) }}" alt="{{ destination.title }}">
+                <div class="price-badge">Explore</div>
+            </div>
+            <div class="card-body">
+                <h3>{{ destination.title }}</h3>
+                <p>{{ destination.description }}</p>
+                <a href="{{ url_for('destination_page', name=destination.title.lower()) }}" class="card-link">
+                    View Details <span>&rarr;</span>
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<footer>
+    <div class="footer-content">
+        <p>&copy; 2026 Kerala Tourism. Made with &hearts; for Travelers.</p>
+    </div>
+</footer>
+
+</body>
+</html>

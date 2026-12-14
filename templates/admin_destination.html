@@ -1,0 +1,37 @@
+{% extends "admin_base.html" %}
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Manage Destinations</h2>
+        <button class="btn btn-primary"><i class="bi bi-plus"></i> Add New</button>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="table-responsive p-4">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Image</th>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for dest in destinations %}
+                    <tr>
+                        <td><img src="{{ url_for('static', filename='images/' + dest.image) }}" width="60" class="rounded"></td>
+                        <td class="fw-bold">{{ dest.title }}</td>
+                        <td class="text-muted small">{{ dest.description[:60] }}...</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-dark"><i class="bi bi-pencil"></i></button>
+                            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
